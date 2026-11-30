@@ -1,0 +1,189 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-30T17:02:09+01:00",
+  "title": "Design System: Edgeboard",
+  "extensions": {
+    "colorMeta": {
+      "ground": { "role": "neutral", "displayName": "Night Ground", "canonical": "#070b14", "tonalRamp": ["#070b14", "#20252f", "#3c424d", "#5b616d", "#7c828f", "#9ea5b3", "#c2c9d7", "#e7effd"] },
+      "ground-2": { "role": "neutral", "displayName": "Rail Ground", "canonical": "#0a101d", "tonalRamp": ["#060b17", "#1e2533", "#3a4252", "#596172", "#7a8294", "#9ca5b8", "#c0c9dd", "#e7efff"] },
+      "surface": { "role": "neutral", "displayName": "Sheet Surface", "canonical": "#0d1526", "tonalRamp": ["#040a1a", "#1c2537", "#384256", "#576177", "#778399", "#9aa5bd", "#bdc9e2", "#e7efff"] },
+      "surface-2": { "role": "neutral", "displayName": "Raised Surface", "canonical": "#121c31", "tonalRamp": ["#030a1d", "#1a253a", "#364259", "#55617b", "#75839d", "#97a5c1", "#bbcae6", "#e6efff"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "#18243a", "tonalRamp": ["#030a1e", "#19253b", "#35425a", "#53627b", "#74839e", "#96a6c2", "#b9cae7", "#e6efff"] },
+      "rule-2": { "role": "neutral", "displayName": "Strong Hairline", "canonical": "#24344f", "tonalRamp": ["#010a21", "#16253f", "#32425e", "#506280", "#7083a3", "#92a6c7", "#b6caec", "#e6efff"] },
+      "text": { "role": "neutral", "displayName": "Ink", "canonical": "#e8eef8", "tonalRamp": ["#080b12", "#21252c", "#3d424a", "#5c616a", "#7d838c", "#a0a5af", "#c4c9d3", "#e9eff9"] },
+      "text-2": { "role": "neutral", "displayName": "Soft Ink", "canonical": "#b6c3d8", "tonalRamp": ["#040b19", "#1c2535", "#384254", "#566274", "#778397", "#99a6ba", "#bdcadf", "#e6effe"] },
+      "muted": { "role": "neutral", "displayName": "Muted Ink", "canonical": "#8796b0", "tonalRamp": ["#030a1d", "#19253a", "#354259", "#54627a", "#74839c", "#96a6c0", "#bacae5", "#e6effe"] },
+      "cyan": { "role": "primary", "displayName": "Working Cyan", "canonical": "#5ad8f0", "tonalRamp": ["#000e13", "#012b32", "#024b56", "#066d7d", "#0e92a7", "#31b8cf", "#5fddf5", "#d0f6ff"] },
+      "cyan-text": { "role": "primary", "displayName": "Working Cyan Text", "canonical": "#a9e9f6", "tonalRamp": ["#000e12", "#002b32", "#064b55", "#2c6b77", "#4f8d99", "#72b1bd", "#96d5e2", "#cff7ff"] },
+      "cyan-bg": { "role": "primary", "displayName": "Working Cyan Ground", "canonical": "#0b1d29", "tonalRamp": ["#000d18", "#152734", "#324552", "#506473", "#718595", "#93a8b8", "#b6cddd", "#e0f1ff"] },
+      "amber": { "role": "secondary", "displayName": "Needs-You Amber", "canonical": "#ffb547", "tonalRamp": ["#150800", "#352000", "#5b3a00", "#845603", "#af7407", "#dc9416", "#febb5d", "#ffebd2"] },
+      "amber-text": { "role": "secondary", "displayName": "Needs-You Amber Text", "canonical": "#ffd497", "tonalRamp": ["#140800", "#352000", "#593b02", "#7f591a", "#a27a3f", "#c69d62", "#ecc185", "#ffebd1"] },
+      "amber-bg": { "role": "secondary", "displayName": "Amber Card Ground", "canonical": "#251b07", "tonalRamp": ["#120900", "#2e230f", "#4b402c", "#6b604a", "#8d816a", "#b0a38c", "#d5c8af", "#fbedd4"] },
+      "amber-line": { "role": "secondary", "displayName": "Amber Card Edge", "canonical": "#8a6419", "tonalRamp": ["#130900", "#332100", "#573c02", "#7f5906", "#a27b35", "#c69e59", "#ecc27c", "#ffecce"] },
+      "red": { "role": "tertiary", "displayName": "Failed Red", "canonical": "#ff7085", "tonalRamp": ["#200004", "#4b0115", "#7e022a", "#ad2143", "#d54a63", "#fe6f84", "#feb1b8", "#ffe8e9"] },
+      "red-text": { "role": "tertiary", "displayName": "Failed Red Text", "canonical": "#ffb3be", "tonalRamp": ["#1f0006", "#460a1b", "#692b37", "#8c4a56", "#b16b76", "#d68d99", "#fdb1bc", "#ffe8eb"] },
+      "red-bg": { "role": "tertiary", "displayName": "Failed Card Ground", "canonical": "#2a1019", "tonalRamp": ["#19030a", "#371b24", "#563841", "#775760", "#9a7781", "#be9aa4", "#e3bec8", "#ffe7ee"] },
+      "red-line": { "role": "tertiary", "displayName": "Failed Card Edge", "canonical": "#8f3150", "tonalRamp": ["#1f0008", "#4a0020", "#75173b", "#9a3b59", "#c05d7a", "#e7809c", "#ffafc3", "#fee8ed"] },
+      "green": { "role": "tertiary", "displayName": "All-Clear Green", "canonical": "#74dda8", "tonalRamp": ["#001006", "#002e1a", "#064f32", "#0f734b", "#279968", "#52bd8a", "#79e2ad", "#c4ffdd"] },
+      "ink-on-cyan": { "role": "neutral", "displayName": "Ink on Cyan", "canonical": "#04121a", "tonalRamp": ["#010d15", "#182730", "#34454e", "#53646e", "#738590", "#95a8b4", "#b9cdd8", "#def2fe"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "The rail clock only." },
+      "count": { "displayName": "Count", "purpose": "The big count beside each column heading; weight 400 when amber." },
+      "headline": { "displayName": "Headline", "purpose": "Detail sheet title, two lines max." },
+      "title": { "displayName": "Title", "purpose": "Names of sessions, Projects and automations in rows; 26px on Needs-you cards, 22px for pull request titles and child rows; weight 500 in soft ink for quiet Projects and stale pull requests." },
+      "heading": { "displayName": "Heading", "purpose": "Uppercase column headings, preceded by the diamond marker." },
+      "figure-large": { "displayName": "Figure Large", "purpose": "The cyan running time in a Working row's right-hand time stack." },
+      "figure": { "displayName": "Figure", "purpose": "Automation run times and countdowns; 22px for pull request numbers." },
+      "prose": { "displayName": "Prose", "purpose": "The full question or plan in the detail sheet, max 70ch." },
+      "value": { "displayName": "Value", "purpose": "Breadcrumb, answer choices, fact values, finished-run rows and the waiting time on a card tag." },
+      "body": { "displayName": "Body", "purpose": "Default for meta lines, activity lines, list values, overflow rows and column footnotes." },
+      "caption": { "displayName": "Caption", "purpose": "Column descriptions, hints, notes, the health line." },
+      "label": { "displayName": "Label", "purpose": "Uppercase tracked card tags (18px), subheads, sheet leads and fact keys (500, 18px)." },
+      "label-small": { "displayName": "Label Small", "purpose": "The Running caption over a working time, the Demo data chip and the Coming later title." }
+    },
+    "shadows": [
+      { "name": "waiting-lift", "value": "0 6px 18px rgba(0, 0, 0, 0.35)", "purpose": "Needs-you cards only." },
+      { "name": "sheet-cast", "value": "-28px 0 60px rgba(0, 0, 0, 0.5)", "purpose": "The detail sheet only." },
+      { "name": "scrim", "value": "rgba(3, 6, 12, 0.6)", "purpose": "Dims the board behind an open detail sheet." }
+    ],
+    "motion": [
+      { "name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "The only easing; every transition and animation uses it." },
+      { "name": "press", "value": "160ms", "purpose": "Pressed-state fill and scale changes on rows, cards and buttons." },
+      { "name": "scrim-fade", "value": "200ms", "purpose": "Scrim fade-in when the sheet opens." },
+      { "name": "sheet-slide", "value": "240ms", "purpose": "Detail sheet slides in 120px from the right while fading in." },
+      { "name": "arrive", "value": "1600ms", "purpose": "A newly arrived Needs-you card fades from a brighter amber fill." },
+      { "name": "live-ping", "value": "2400ms infinite", "purpose": "Ring expanding from the live cyan dot on running sessions." },
+      { "name": "reduced-motion", "value": "none", "purpose": "Under prefers-reduced-motion every animation and transition is removed." }
+    ],
+    "breakpoints": [
+      { "name": "board", "value": "2560px x 720px fixed" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one big action in the detail sheet: open the item where it can be acted on.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Open in Copilot app</button>",
+      "css": ".ds-btn { min-height: 72px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--rule-2, #24344f); background: var(--surface-2, #121c31); font: 600 21px/1.2 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; color: var(--text, #e8eef8); cursor: pointer; text-align: center; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-primary { background: var(--cyan, #5ad8f0); border-color: var(--cyan, #5ad8f0); color: #04121a; } .ds-btn-primary:active { transform: scale(0.98); background: #8fe6f6; }"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Raised, outlined companion action such as Close.",
+      "html": "<button class=\"ds-btn-secondary\">Close</button>",
+      "css": ".ds-btn-secondary { min-height: 72px; padding: 0 22px; border-radius: 10px; border: 1px solid var(--rule-2, #24344f); background: var(--surface-2, #121c31); font: 600 21px/1.2 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; color: var(--text, #e8eef8); cursor: pointer; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-secondary:active { transform: scale(0.98); background: var(--rule-2, #24344f); }"
+    },
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "72px round close control at the top right of the detail sheet.",
+      "html": "<button class=\"ds-icon-btn\" aria-label=\"Close\">×</button>",
+      "css": ".ds-icon-btn { width: 72px; height: 72px; border-radius: 50%; border: 1px solid var(--rule-2, #24344f); background: var(--surface-2, #121c31); font: 300 34px/1 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; color: var(--text-2, #b6c3d8); cursor: pointer; } .ds-icon-btn:active { background: var(--rule-2, #24344f); }"
+    },
+    {
+      "name": "Column Heading",
+      "kind": "nav",
+      "description": "Every column's opening: diamond, uppercase heading, big count and a one-line description. Turns amber when Needs you is hot.",
+      "html": "<header class=\"ds-col-head\"><h2>Working now</h2><span class=\"ds-count\">3</span><p>Sessions running right now</p></header><header class=\"ds-col-head is-hot\"><h2>Needs you</h2><span class=\"ds-count\">2</span><p>Questions, plans to review and failures</p></header>",
+      "css": ".ds-col-head { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 16px; margin-bottom: 16px; padding: 0 32px; background: var(--ground, #070b14); } .ds-col-head h2 { display: flex; align-items: center; gap: 14px; margin: 0; font: 600 21px/1 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; letter-spacing: 0.14em; text-transform: uppercase; color: var(--cyan-text, #a9e9f6); } .ds-col-head h2::before { content: ''; flex: none; width: 10px; height: 10px; border: 2px solid var(--cyan, #5ad8f0); transform: rotate(45deg); } .ds-count { font: 300 58px/0.72 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; color: var(--cyan, #5ad8f0); } .ds-col-head p { grid-column: 1 / -1; margin: 10px 0 0; font: 400 18px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; color: var(--muted, #8796b0); } .ds-col-head.is-hot h2 { color: var(--amber, #ffb547); } .ds-col-head.is-hot h2::before { border-color: var(--amber, #ffb547); background: var(--amber, #ffb547); } .ds-col-head.is-hot .ds-count { color: var(--amber, #ffb547); font-weight: 400; }"
+    },
+    {
+      "name": "Needs-You Card",
+      "kind": "card",
+      "refersTo": "need-card",
+      "description": "The only lifted box on the board: something waiting on the reader.",
+      "html": "<button class=\"ds-need\"><span class=\"ds-need-tag\"><span>Question</span><span>waiting 7 min</span></span><span class=\"ds-need-name\">Choose the posting order</span><span class=\"ds-need-meta\">Sample Project</span><span class=\"ds-need-text\">Should the routine run before or after the lines are registered?</span></button>",
+      "css": ".ds-need { display: block; width: 100%; text-align: left; cursor: pointer; padding: 18px 22px 20px; background: var(--amber-bg, #251b07); border: 1px solid var(--amber-line, #8a6419); border-radius: 10px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); color: var(--text, #e8eef8); font: 400 19px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-need:active { transform: scale(0.99); background: #33250a; } .ds-need-tag { display: flex; justify-content: space-between; gap: 12px; font: 600 18px/1 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber, #ffb547); } .ds-need-tag span:last-child { font-weight: 400; letter-spacing: 0.02em; text-transform: none; font-size: 20px; color: var(--amber-text, #ffd497); } .ds-need-name { display: block; margin-top: 12px; font: 600 26px/1.25 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; } .ds-need-meta { display: block; margin-top: 4px; color: #b5a78b; } .ds-need-text { display: block; margin-top: 10px; color: var(--text-2, #b6c3d8); }"
+    },
+    {
+      "name": "Failed Card",
+      "kind": "card",
+      "refersTo": "need-card-failed",
+      "description": "A failure in the Needs-you column: same anatomy, red ground, edge and tag.",
+      "html": "<button class=\"ds-need-failed\"><span class=\"ds-nf-tag\"><span>Failed</span><span>48 min ago</span></span><span class=\"ds-nf-name\">Upgrade the sample codeunit</span><span class=\"ds-nf-meta\">Sessions outside Projects</span></button>",
+      "css": ".ds-need-failed { display: block; width: 100%; text-align: left; cursor: pointer; padding: 18px 22px 20px; background: var(--red-bg, #2a1019); border: 1px solid var(--red-line, #8f3150); border-radius: 10px; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35); color: var(--text, #e8eef8); font: 400 19px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1), transform 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-need-failed:active { transform: scale(0.99); background: #361420; } .ds-nf-tag { display: flex; justify-content: space-between; gap: 12px; font: 600 18px/1 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--red, #ff7085); } .ds-nf-tag span:last-child { font-weight: 400; letter-spacing: 0.02em; text-transform: none; font-size: 20px; color: var(--red-text, #ffb3be); } .ds-nf-name { display: block; margin-top: 12px; font: 600 26px/1.25 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; } .ds-nf-meta { display: block; margin-top: 4px; color: #c09ea7; }"
+    },
+    {
+      "name": "Row with Status Word",
+      "kind": "custom",
+      "refersTo": "row",
+      "description": "Hairline-separated, boxless row: name and figure, then a status dot with its word and muted meta.",
+      "html": "<button class=\"ds-row\"><span class=\"ds-row-line\"><span class=\"ds-row-name\">Sample Project</span><span class=\"ds-row-figure\">›</span></span><span class=\"ds-row-meta\"><span class=\"ds-st ds-st-working\">1 working</span><span class=\"ds-st ds-st-needs\">1 needs you</span><span class=\"ds-st ds-st-failed\">1 failed</span></span></button>",
+      "css": ".ds-row { display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule, #18243a); padding: 16px 0; cursor: pointer; border-radius: 0; color: var(--text, #e8eef8); font: 400 19px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-row:active { background: var(--surface-2, #121c31); } .ds-row-line { display: flex; align-items: baseline; gap: 14px; } .ds-row-name { flex: 1; font: 600 24px/1.25 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; } .ds-row-figure { font: 300 34px/0.6 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; color: var(--muted, #8796b0); } .ds-row-meta { display: block; margin-top: 8px; color: var(--muted, #8796b0); } .ds-st { display: inline-flex; align-items: center; gap: 8px; margin-right: 18px; } .ds-st::before { content: ''; width: 10px; height: 10px; border-radius: 50%; flex: none; } .ds-st-working { color: var(--cyan-text, #a9e9f6); } .ds-st-working::before { background: var(--cyan, #5ad8f0); } .ds-st-needs { color: var(--amber-text, #ffd497); } .ds-st-needs::before { background: var(--amber, #ffb547); } .ds-st-failed { color: var(--red-text, #ffb3be); } .ds-st-failed::before { background: var(--red, #ff7085); }"
+    },
+    {
+      "name": "Working Row",
+      "kind": "custom",
+      "refersTo": "row-work-time",
+      "description": "A running session: live dot, name, cyan activity line and meta on the left; a Running caption over a 30px cyan time on the right.",
+      "html": "<button class=\"ds-work\"><span class=\"ds-work-main\"><span class=\"ds-work-line\"><i class=\"ds-live\"></i><span class=\"ds-work-name\">Sample layout pass</span></span><span class=\"ds-work-doing\"><em>Now</em>Running tests (12 of 31)</span><span class=\"ds-work-meta\">Sample.Repo · Sample model</span></span><span class=\"ds-work-time\"><small>Running</small><b>34 min</b></span></button>",
+      "css": ".ds-work { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 22px; align-items: start; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule, #18243a); padding: 16px 0; cursor: pointer; color: var(--text, #e8eef8); font: 400 19px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1); } .ds-work:active { background: var(--surface-2, #121c31); } .ds-work-main { min-width: 0; } .ds-work-line { display: flex; align-items: baseline; gap: 14px; } .ds-live { position: relative; flex: none; width: 14px; height: 14px; align-self: center; } .ds-live::before, .ds-live::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: var(--cyan, #5ad8f0); } .ds-live::after { animation: ds-ping 2.4s cubic-bezier(0.16, 1, 0.3, 1) infinite; } @keyframes ds-ping { from { transform: scale(1); opacity: 0.55; } to { transform: scale(2.6); opacity: 0; } } .ds-work-name { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: 600 24px/1.25 'Segoe UI Variable Display', 'Segoe UI', system-ui, sans-serif; } .ds-work-doing { display: block; margin-top: 6px; color: var(--cyan-text, #a9e9f6); } .ds-work-doing em { font-style: normal; color: var(--muted, #8796b0); margin-right: 8px; } .ds-work-meta { display: block; margin-top: 4px; color: var(--muted, #8796b0); } .ds-work-time { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; padding-top: 2px; } .ds-work-time small { font: 500 16px/1 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted, #8796b0); } .ds-work-time b { font: 400 30px/1 Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; color: var(--cyan, #5ad8f0); white-space: nowrap; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Overflow Row",
+      "kind": "custom",
+      "refersTo": "more-row",
+      "description": "Sits under a list that hides whole items, behind a dashed hairline, counting them in words; turns red when a hidden item failed. Not a button.",
+      "html": "<p class=\"ds-more-row\">↓  2 more below, swipe up</p><p class=\"ds-more-row is-bad\">↓  3 more below (1 failed), swipe up</p>",
+      "css": ".ds-more-row { height: 48px; margin: 0; display: flex; align-items: center; border-top: 1px dashed var(--rule-2, #24344f); font: 400 19px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; color: var(--text-2, #b6c3d8); background: var(--ground, #070b14); } .ds-more-row.is-bad { color: var(--red-text, #ffb3be); }"
+    },
+    {
+      "name": "Reserved Bay",
+      "kind": "custom",
+      "description": "Hatched, dashed box at the foot of the rail holding space for future panels.",
+      "html": "<div class=\"ds-reserved\"><b>Coming later</b><span>Calendar</span><span>Chat</span><span>Build runs</span></div>",
+      "css": ".ds-reserved { display: flex; flex-direction: column; gap: 6px; width: 180px; padding: 16px 18px; border: 1px dashed #2e4266; border-radius: 10px; color: var(--muted, #8796b0); font: 400 18px/1.35 'Segoe UI Variable Text', 'Segoe UI', system-ui, sans-serif; background: repeating-linear-gradient(135deg, transparent 0 10px, #0e1830 10px 20px); } .ds-reserved b { font: 600 16px Bahnschrift, 'DIN Alternate', 'Segoe UI', sans-serif; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-2, #b6c3d8); margin-bottom: 4px; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Night Watch Board",
+    "overview": "Edgeboard is a quiet night-ops board that asks one loud question, \"does anything need me?\", and gives three calm answers beside it. The ground is a near-black navy, the regions are divided by hairline rules instead of boxes, and almost everything on it is neutral. Color is a vocabulary of exactly three signal words: cyan means working, amber means needs you, red means failed. When nothing needs the reader, the board says so in plain words with a quiet green check rather than going dark.\n\nThe board is a fixed 2560×720 canvas read from below the main screen and touched only to look closer. That sets the density: large type with a 16 px floor, tabular numerals, one ornament (a small rotated diamond before each column heading), and no chrome that does not name what it is. Labels and numbers speak in Bahnschrift, tracked and uppercase for labels; names and prose speak in Segoe UI Variable. Detail never crowds the board; it slides in as a right-hand sheet with one big action.\n\nThe world explicitly rejects the mission-control cockpit: no KPI strip, no gauges, no timeline, no unlabelled numbers.",
+    "keyCharacteristics": [
+      "Near-black navy ground, flat, divided by 1 px hairlines.",
+      "Three signal colors with fixed meanings, each always paired with a word.",
+      "Boxes only for things that need the reader; everything else is a hairline-separated row.",
+      "Two type voices: Bahnschrift for labels and numbers, Segoe UI Variable for names and prose.",
+      "One ornament, the diamond, and one quiet signal for \"elsewhere\", the dashed line.",
+      "Touch-only: pressed states, never hover; targets 64–72 px."
+    ],
+    "rules": [
+      { "name": "The Three Signals Rule", "body": "Cyan is working, amber is needs you, red is failed. No other meaning may borrow these hues, no fourth status hue may be added, and every signal color appears next to a word that says the same thing.", "section": "colors" },
+      { "name": "The Earned Amber Rule", "body": "Amber is loud because it is rare. The Needs-you heading and count stay neutral-cyan and muted until something is actually waiting; nothing else on the board turns amber to attract attention.", "section": "colors" },
+      { "name": "The Quiet Green Rule", "body": "Green belongs to the board, not to sessions: \"all clear\" and \"live data is fresh\". It never marks a session, a Project or a pull request, and it never shows while the board is starting or showing demo data.", "section": "colors" },
+      { "name": "The Two Voices Rule", "body": "Numbers, labels and headings are Bahnschrift; names and sentences are Segoe UI Variable. Never set a name in Bahnschrift or a count in Segoe.", "section": "typography" },
+      { "name": "The 16px Floor Rule", "body": "No text on the board or sheet is smaller than 16px; the board is read from below and at a distance.", "section": "typography" },
+      { "name": "The Tabular Rule", "body": "All numerals are tabular, so durations and counts do not jitter as they tick.", "section": "typography" },
+      { "name": "The Label Every Region Rule", "body": "Every region on the board has a heading, a count and a one-line description. A region that cannot say what it is does not ship.", "section": "layout" },
+      { "name": "The Fixed Five Rule", "body": "The five-column board is the page. New content finds a home in an existing column or in the rail's reserved bay; it does not add a sixth column or a header strip.", "section": "layout" },
+      { "name": "The Whole Items Rule", "body": "Nothing on the board is shown half-cut. A list ends on a whole item, and what does not fit is counted in words in the overflow row.", "section": "layout" },
+      { "name": "The Only Waiting Things Lift Rule", "body": "A shadow means \"this needs you\" or \"this is on top\". Rows, columns, buttons and the rail stay flat.", "section": "elevation" },
+      { "name": "The Hairlines Not Boxes Rule", "body": "Information sits on the ground, separated by 1px rules. A box is reserved for something that needs the reader (a Needs-you card) or a touchable control.", "section": "shapes" },
+      { "name": "The Dashed Means Elsewhere Rule", "body": "A solid hairline separates things that are on screen; a dashed line marks content that is off screen or not built yet. Never use a dashed line as decoration.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** pair every signal color with its word: cyan \"working\", amber \"needs you\", red \"failed\".",
+      "**Do** keep amber off the board until something actually waits; then turn the Needs-you heading, diamond and count amber together.",
+      "**Do** separate information with 1px hairlines on the navy ground; reserve boxes for Needs-you cards and touch controls.",
+      "**Do** give every region a heading, a count and a one-line plain-English description.",
+      "**Do** set numbers and labels in Bahnschrift with tabular numerals, and names and sentences in Segoe UI Variable.",
+      "**Do** keep text at 16px or larger and touch targets at 64px or larger (72px for buttons).",
+      "**Do** express interaction as a pressed state (`:active`) with a 160ms ease-out (`cubic-bezier(0.16, 1, 0.3, 1)`), and drop all animation under reduced motion.",
+      "**Do** show only whole items in a list, and count what is hidden in words in an overflow row under a dashed hairline; never a scrollbar or a clipped item."
+    ],
+    "donts": [
+      "**Don't** add a fourth status hue or use cyan, amber or red decoratively.",
+      "**Don't** use green for any session, Project or pull request state, or while the board is starting or in demo mode; it is the board's own all-clear and live-freshness color.",
+      "**Don't** mark a card or row with a colored side stripe (a colored `border-left` wider than 1px). The neutral 1px column hairlines are the world's dividers and stay; status is carried by a full 1px outline, a tag word and a dot with its word.",
+      "**Don't** build a cockpit: no KPI strip, gauges, sparklines, timelines or unlabelled numbers.",
+      "**Don't** add shadows to rows, columns, the rail or buttons; only Needs-you cards and the detail sheet lift.",
+      "**Don't** add hover-only affordances; the board is touched, never pointed at.",
+      "**Don't** offer a button for an action that does not exist; say so in a hint instead.",
+      "**Don't** add a sixth column, a header bar or a toolbar to the fixed 2560×720 board."
+    ]
+  }
+}

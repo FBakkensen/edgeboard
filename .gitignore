@@ -1,0 +1,11 @@
+node_modules/
+__pycache__/
+*.pyc
+*.log
+*.pid
+# Screenshots and any data dumps stay out of this public repository.
+shots/
+*.png
+snapshot*.json
+.impeccable/*
+!.impeccable/design.json
