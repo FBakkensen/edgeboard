@@ -42,7 +42,7 @@ button { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 
 /* ---------- board ---------- */
-.board { display: grid; grid-template-columns: 600px 640px 1fr 1fr 232px; height: 720px; }
+.board { display: grid; height: 720px; } /* columns come from the Widget registry */
 .col { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; padding: 26px 32px 22px; border-left: 1px solid var(--rule); }
 .col:first-child { border-left: 0; }
 
@@ -53,8 +53,8 @@ button { font: inherit; color: inherit; }
 }
 /* B's diamond marker, kept as the one ornament */
 .col-head h2::before { content: ""; flex: none; width: 10px; height: 10px; border: 2px solid var(--cyan); transform: rotate(45deg); }
-.col-needs.is-hot h2 { color: var(--amber); }
-.col-needs.is-hot h2::before { border-color: var(--amber); background: var(--amber); }
+.col.is-hot h2 { color: var(--amber); }
+.col.is-hot h2::before { border-color: var(--amber); background: var(--amber); }
 .count { font: 300 58px/0.72 var(--f-data); color: var(--muted); }
 .count.is-amber { color: var(--amber); font-weight: 400; }
 .count.is-cyan { color: var(--cyan); }
@@ -123,6 +123,7 @@ button { font: inherit; color: inherit; }
 .calm b { font: 600 30px/1.2 var(--f-name); color: var(--text); }
 .calm span { font-size: 19px; color: var(--muted); max-width: 30ch; }
 .calm.is-warn b { color: var(--text-2); }
+.notice { flex: none; margin: 0 0 12px; font-size: 19px; color: var(--red-text); }
 
 /* ---------- working now ---------- */
 .row.work { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 22px; align-items: start; }
@@ -141,6 +142,7 @@ button { font: inherit; color: inherit; }
 .doing { display: block; margin-top: 6px; font-size: 19px; color: var(--cyan-text); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .doing em { font-style: normal; color: var(--muted); margin-right: 8px; }
 
+.blocks { flex: none; }
 .block { flex: none; margin-top: 18px; }
 .block:empty { display: none; }
 .subhead { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 4px; font: 600 17px/1 var(--f-data); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }

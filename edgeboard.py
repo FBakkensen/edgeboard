@@ -9,7 +9,8 @@
   python edgeboard.py shot FILE.png    screenshot of the running board (or start, capture once, quit)
   python edgeboard.py selftest DIR     scripted taps through the touch path on the XENEON; screenshots in DIR
 
-Needs `npm install` once. Logs go to %LOCALAPPDATA%\\Edgeboard\\edgeboard.log.
+Needs `npm install` once; start, shot and selftest build dist/ first. Logs go to %LOCALAPPDATA%\\Edgeboard\\edgeboard.log.
+Python stays here (not a Node script) because only it can start Electron with CREATE_BREAKAWAY_FROM_JOB (ADR 0003).
 """
 import os
 import subprocess
@@ -45,10 +46,16 @@ def electron(args, wait=False):
         return subprocess.Popen([EXE, "."] + args, creationflags=DETACHED, **kw)
 
 
+def build():
+    if subprocess.run(["node", os.path.join("scripts", "build.mjs")], cwd=ROOT).returncode != 0:
+        sys.exit("The build failed; see the output above.")
+
+
 def start(flags):
     if pid():
         print("Edgeboard is already running (pid %d)." % pid())
         return
+    build()
     electron(flags)
     for _ in range(40):
         time.sleep(0.25)
@@ -77,6 +84,8 @@ def shot(file, flags):
     file = os.path.abspath(file)
     if os.path.exists(file):
         os.remove(file)
+    if not pid():
+        build()
     electron([f"--shot={file}"] + flags, wait=True)
     for _ in range(60):
         if os.path.exists(file):
@@ -92,6 +101,7 @@ def selftest(folder, flags):
     was_running = bool(pid())
     if was_running:
         stop()
+    build()
     log = os.path.join(DATA, "edgeboard.log")
     start_at = os.path.getsize(log) if os.path.exists(log) else 0
     electron([f"--selftest={folder}"] + flags, wait=True)
