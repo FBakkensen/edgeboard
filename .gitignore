@@ -9,3 +9,4 @@ shots/
 snapshot*.json
 .impeccable/*
 !.impeccable/design.json
+dist/

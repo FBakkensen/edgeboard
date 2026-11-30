@@ -1,14 +1,28 @@
 {
   "name": "edgeboard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
-  "description": "Always-on touch dashboard for the Corsair XENEON EDGE: GitHub Copilot sessions at a glance",
-  "main": "app/main.js",
+  "description": "Always-on touch dashboard for the Corsair XENEON EDGE: what needs you and what is working, at a glance",
+  "main": "dist/main.js",
   "scripts": {
-    "start": "electron .",
-    "demo": "electron . --demo --window"
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "test:electron": "node scripts/test-electron.mjs",
+    "check": "npm run typecheck && npm test && npm run test:electron && npm run build",
+    "start": "npm run build && electron .",
+    "demo": "npm run build && electron . --demo --window"
   },
   "devDependencies": {
-    "electron": "^45.5.0"
+    "@types/node": "^26.6.11",
+    "electron": "^45.5.0",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "electron@45.5.0": true,
+    "esbuild@0.28.2": true
   }
 }
