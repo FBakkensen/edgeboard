@@ -10,12 +10,37 @@
     "test": "vitest run",
     "test:electron": "node scripts/test-electron.mjs",
     "check": "npm run typecheck && npm test && npm run test:electron && npm run build",
-    "start": "npm run build && electron .",
-    "demo": "npm run build && electron . --demo --window"
+    "board": "node scripts/board.mjs",
+    "start": "node scripts/board.mjs start",
+    "demo": "node scripts/board.mjs start --demo --window",
+    "dist": "npm run check && electron-builder --win nsis --x64 --publish never"
+  },
+  "author": "Flemming Bakkensen",
+  "build": {
+    "appId": "io.github.fbakkensen.edgeboard",
+    "productName": "Edgeboard",
+    "copyright": "Flemming Bakkensen",
+    "asar": false,
+    "publish": [],
+    "directories": { "output": "release", "buildResources": "build" },
+    "files": ["dist/**/*", "!dist/**/*.map", "assets/**/*", "package.json"],
+    "win": { "target": "nsis", "icon": "assets/icon.ico" },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": false,
+      "createDesktopShortcut": false,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Edgeboard",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "include": "build/installer.nsh"
+    }
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
     "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
     "esbuild": "^0.28.2",
     "happy-dom": "^21.0.4",
     "typescript": "^7.0.2",
@@ -23,6 +48,11 @@
   },
   "allowScripts": {
     "electron@45.5.0": true,
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "koffi@3.3.8": true,
+    "electron-winstaller": false
+  },
+  "dependencies": {
+    "koffi": "3.3.8"
   }
 }

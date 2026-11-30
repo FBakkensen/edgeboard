@@ -31,7 +31,7 @@ describe('Touch', () => {
     expect(sent[2]![1][1]).toEqual({ id: 2, x: 6, y: 9 });
   });
 
-  it('ignores moves and lifts for fingers it never saw go down, and the bridge’s ready line', async () => {
+  it('ignores moves and lifts for fingers it never saw go down, and ready lines', async () => {
     const { touch, sent } = setup();
     await touch.contact({ ev: 'ready' });
     await touch.contact({ ev: 'move', id: 3, x: 1, y: 1 });
@@ -39,7 +39,7 @@ describe('Touch', () => {
     expect(sent).toEqual([]);
   });
 
-  it('cancels fingers still down when the bridge restarts', async () => {
+  it('cancels fingers still down', async () => {
     const { touch, sent } = setup();
     await touch.contact({ ev: 'down', id: 1, x: 0, y: 0 });
     await touch.cancel();

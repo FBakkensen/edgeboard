@@ -1,6 +1,6 @@
-// Touch: turns XENEON panel contacts (from the Raw Input bridge) into touch sequences for the page.
+// Touch: turns XENEON panel contacts (from Raw Input, via the contact tracker) into touch sequences for the page.
 // It keeps the set of fingers down, maps panel pixels to page coordinates, and serialises dispatches so a
-// slow dispatch never reorders a sequence. Released fingers are cancelled when the bridge restarts.
+// slow dispatch never reorders a sequence. Fingers still down can be cancelled.
 
 export interface Contact { ev: 'down' | 'move' | 'up' | 'ready'; id?: number; x?: number; y?: number }
 export interface Point { id: number; x: number; y: number }
@@ -46,7 +46,7 @@ export function createTouch(opts: TouchOptions) {
       const s = step(c);
       return s ? enqueue(s[0], s[1], s[2]) : chain;
     },
-    /** Cancels any fingers still down, e.g. when the touch bridge restarts. */
+    /** Cancels any fingers still down. */
     cancel(): Promise<void> {
       if (!down.size) return chain;
       down.clear();

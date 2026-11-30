@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, rmSync } from 'node:fs';
 rmSync('dist', { recursive: true, force: true });
 mkdirSync('dist/page', { recursive: true });
 
-const node = { bundle: true, platform: 'node', format: 'cjs', target: 'node22', sourcemap: true, external: ['electron'], logLevel: 'warning' };
+const node = { bundle: true, platform: 'node', format: 'cjs', target: 'node22', sourcemap: true, external: ['electron', 'koffi'], logLevel: 'warning' };
 await Promise.all([
   build({ ...node, entryPoints: ['src/host/main.ts'], outfile: 'dist/main.js' }),
   build({ ...node, entryPoints: ['src/host/board-worker.ts'], outfile: 'dist/board-worker.js' }),
