@@ -11,47 +11,48 @@ Tap anything for detail. From there, one button opens the session in the Copilot
 
 ## Requirements
 
-- Windows, with the XENEON EDGE connected as a 2560×720 display at 100 % scale.
-- Node.js (for `npm install`) and Python 3 on `PATH` (set `EDGEBOARD_PYTHON` to use another interpreter).
+- Windows 11, with the XENEON EDGE connected as a 2560×720 display at 100 % scale. No admin rights needed.
 - The GitHub Copilot app, whose local data Edgeboard reads.
+- To build it: Node.js.
 
-## Install
-
-```powershell
-npm install    # electron and esbuild download their binaries through allowScripts in package.json
-```
-
-## Start and stop
+## Install, update, uninstall
 
 ```powershell
-python edgeboard.py start            # builds dist/, then runs on the XENEON, detached; keeps running
-python edgeboard.py stop
-python edgeboard.py restart
-python edgeboard.py status
-python edgeboard.py start --demo     # the Demo Provider instead of your sessions
-python edgeboard.py start --window   # ordinary window on the main screen (no XENEON needed)
-python edgeboard.py shot board.png   # screenshot of the running board
-python edgeboard.py selftest DIR     # scripted taps through the touch path on the XENEON, screenshots in DIR
+npm install
+npm run dist           # checks, then builds release\Edgeboard Setup <version>.exe
 ```
 
-Logs and the pid file live in `%LOCALAPPDATA%\Edgeboard`. Logs contain technical events only, never session content.
+- **Install:** run `release\Edgeboard Setup <version>.exe`. It installs for your user only, into `%LOCALAPPDATA%\Programs\edgeboard`. It adds Edgeboard to the Start menu and starts it. On its first run, Edgeboard turns on **Start at sign-in**.
+- **Use:** the board sits on the XENEON. Everything else is in its tray icon: Live data / Demo data, Start at sign-in, Open log folder, Restart Edgeboard, Quit Edgeboard. To start it again, use Start menu › Edgeboard.
+- **Update:** build a newer version and run its installer over the old one. It closes the running board first and keeps your Start at sign-in choice.
+- **Uninstall:** Settings › Apps › Installed apps › Edgeboard › Uninstall. This also removes Start at sign-in. Logs in `%LOCALAPPDATA%\Edgeboard` are kept; delete that folder to remove them.
+
+The installer is built locally and is unsigned. There are no published releases and no automatic updates ([ADR 0004](docs/adr/0004-installed-app-with-in-process-touch.md)). Logs contain technical events only, never session content.
 
 ## Develop
 
 ```powershell
-npm run check          # typecheck, tests, the Provider tests under Electron's Node, build
-npm test               # vitest: Providers, Board hub, Actions, Touch, fitting, and the page in happy-dom
+npm run check                          # typecheck, tests, the Provider tests under Electron's Node, build
+npm test                               # vitest: Providers, hub, Actions, Touch, contacts, fitting, the page in happy-dom
+npm start                              # build and run this checkout on the XENEON (quit the installed one first)
+npm run demo                           # demo data in an ordinary window
+npm run board -- stop                  # close the running board
+npm run board -- shot board.png        # screenshot of the running board
+npm run board -- selftest DIR          # scripted taps through the Touch path, screenshots in DIR
+npm run board -- selftest DIR --installed   # the same, against the installed app
 ```
+
+Run `npx electron scripts/make-icon.cjs` after changing the icon drawing; it rewrites `assets/`.
 
 ## How it works
 
-Edgeboard is TypeScript, with two Python exceptions recorded in [ADR 0003](docs/adr/0003-touch-bridge-and-cli-stay-python.md). The terms below are defined in [GLOSSARY.md](GLOSSARY.md).
+Edgeboard is TypeScript throughout. The terms below are defined in [GLOSSARY.md](GLOSSARY.md).
 
 ```
 Providers ──Contribution──▶ Board hub ──Board──▶ host ──IPC──▶ board shell ──▶ Widgets
 (worker thread, ADR 0002)                         │                              │
                                                   ◀────────── Action (allow-listed) ┘
-XENEON ──Raw Input (Python)──▶ Touch ──▶ page touch events
+XENEON ──Raw Input (koffi, ADR 0004)──▶ contact tracker ──▶ Touch ──▶ page touch events
 ```
 
 | Module | Where | Interface |
@@ -61,8 +62,10 @@ XENEON ──Raw Input (Python)──▶ Touch ──▶ page touch events
 | Copilot Provider | `src/providers/copilot/` | Reads `%USERPROFILE%\.copilot\data.db` read-only through `node:sqlite` (explicit non-secret columns, `PRAGMA data_version`) and each Session's `events.jsonl` incrementally. |
 | Demo Provider | `src/providers/demo/` | Synthetic data, the second adapter at the Provider seam. |
 | Actions | `src/host/actions.ts` | Re-validates every Action that arrives over IPC: `github-app://notification/open?workspace_id=…` and `https://` on `github.com` or `*.ghe.com` only. |
-| Touch | `src/host/touch.ts` | Contacts from the Python bridge become touch sequences for the page; cancelled when the bridge restarts. |
-| Host | `src/host/main.ts` | Wiring: a `toolbar`, `focusable: false`, always-on-top window shown inactive on the 2560×720 display, so it is on every virtual desktop and never takes focus. |
+| Raw Input | `src/host/raw-input.ts` | `listenForXeneonTouch(window, onReport)`: registers the board window as the XENEON's Raw Input sink (no focus, no admin; works with Windows touch off via HKCU `TouchGate=0`), decodes reports with the device's preparsed HID data, and renews the registration if it is lost. |
+| Contact tracker | `src/host/contacts.ts` | Decoded reports become down/move/up contacts; a finger that goes silent is released after 350 ms. |
+| Touch | `src/host/touch.ts` | Contacts become touch sequences for the page. |
+| Host | `src/host/main.ts` | Wiring and the tray: a `toolbar`, `focusable: false`, always-on-top window shown inactive on the 2560×720 display, so it is on every virtual desktop and never takes focus. |
 | Board shell | `src/page/shell.ts` | Columns from the Widget registry, whole-item list fitting, the rail, and the detail-sheet stack. |
 | Widgets | `src/page/widgets/` | `Widget { column(board, ui), detail(id, board, ui) }`: Needs you (every Provider's Attention), Working now, Projects, Pull requests (Copilot Slice). |
 

@@ -6,7 +6,9 @@ __pycache__/
 # Screenshots and any data dumps stay out of this public repository.
 shots/
 *.png
+!assets/*.png
 snapshot*.json
 .impeccable/*
 !.impeccable/design.json
 dist/
+release/

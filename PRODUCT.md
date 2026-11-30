@@ -28,7 +28,7 @@ A passive, glanceable control surface for one person's Copilot sessions, reading
 
 - Display: XENEON EDGE, 2560×720 px at 100% scale, Windows `\\.\DISPLAY2`, mounted directly below a Dell U4025QW (5120×2160 at 150%).
 - Always on, on every Windows virtual desktop, never taking keyboard focus from the main screen.
-- Touch is the only input on the XENEON. Windows touch is turned off for this user (HKCU `TouchGate=0`, user-approved, keep it); touches reach Edgeboard only through its Raw Input bridge.
+- Touch is the only input on the XENEON. Windows touch is turned off for this user (HKCU `TouchGate=0`, user-approved, keep it); touches reach Edgeboard only through Raw Input, which it reads in-process.
 - Data comes from the Copilot app's local files under `%USERPROFILE%\.copilot`: `data.db` (opened read-only) and each session's `session-state\<id>\events.jsonl`.
 
 ## Capabilities and Constraints
